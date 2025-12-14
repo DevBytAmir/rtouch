@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+- File creation functionality.
+- Timestamp updates for access and modification times.
+- `--no-create` flag to skip file creation.
+- Typed error handling with detailed messages.
+- Library API for programmatic use.
+- Command-line interface.
+- Test suite covering core functionality.
+
+[Unreleased]: https://github.com/DevBytAmir/rtouch/commits/main
