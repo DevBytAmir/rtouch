@@ -1,0 +1,33 @@
+//! Error types used by rtouch.
+
+use std::path::PathBuf;
+use thiserror::Error;
+
+/// Result type for rtouch operations.
+///
+/// This is a convenience alias for results that return a [`TouchError`].
+pub type Result<T> = std::result::Result<T, TouchError>;
+
+/// Errors that can occur while creating files or updating file timestamps.
+#[derive(Error, Debug)]
+pub enum TouchError {
+    /// An I/O error occurred while accessing a file.
+    #[error("{path}: {source}")]
+    Io {
+        /// Path associated with the error.
+        path: PathBuf,
+        /// Underlying I/O error.
+        #[source]
+        source: std::io::Error,
+    },
+}
+
+impl TouchError {
+    /// Create an I/O error associated with a specific path.
+    pub fn io(path: impl Into<PathBuf>, source: std::io::Error) -> Self {
+        Self::Io {
+            path: path.into(),
+            source,
+        }
+    }
+}
