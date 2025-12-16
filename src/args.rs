@@ -16,4 +16,12 @@ pub struct Args {
     /// Do not create files. Missing files are skipped without an error.
     #[arg(short = 'c', long = "no-create")]
     pub no_create: bool,
+
+    /// Update only the access time. Cannot be used together with `-m`.
+    #[arg(short = 'a', conflicts_with = "modify_only")]
+    pub access_only: bool,
+
+    /// Update only the modification time. Cannot be used together with `-a`.
+    #[arg(short = 'm', conflicts_with = "access_only")]
+    pub modify_only: bool,
 }

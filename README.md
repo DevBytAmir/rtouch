@@ -7,6 +7,7 @@ A Rust implementation of the Unix `touch` command for creating files and updatin
 ## Features
 
 - Create files or update existing ones
+- Update access time or modification time independently
 
 ## Installation
 
@@ -29,6 +30,12 @@ rtouch file1.txt file2.txt file3.txt
 
 # Don't create new files
 rtouch -c existing.txt
+
+# Update only access time
+rtouch -a file.txt
+
+# Update only modification time
+rtouch -m file.txt
 ```
 
 ### Flags
@@ -36,6 +43,8 @@ rtouch -c existing.txt
 | Flag | Description |
 |------|-------------|
 | `-c, --no-create` | Don't create new files |
+| `-a` | Update access time only |
+| `-m` | Update modification time only |
 
 ## License
 
