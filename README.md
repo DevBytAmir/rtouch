@@ -7,6 +7,7 @@ A Rust implementation of the Unix `touch` command for creating files and updatin
 ## Features
 
 - Create files or update existing ones
+- Copy timestamps from a reference file
 - Update access time or modification time independently
 
 ## Installation
@@ -36,6 +37,9 @@ rtouch -a file.txt
 
 # Update only modification time
 rtouch -m file.txt
+
+# Copy timestamps from a reference file
+rtouch -r template.txt new.txt
 ```
 
 ### Flags
@@ -45,6 +49,7 @@ rtouch -m file.txt
 | `-c, --no-create` | Don't create new files |
 | `-a` | Update access time only |
 | `-m` | Update modification time only |
+| `-r, --reference FILE` | Copy timestamps from FILE |
 
 ## License
 

@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `--no-create` flag to skip file creation.
 - `--access-only` flag to update only access time.
 - `--modify-only` flag to update only modification time.
+- `--reference` option to copy timestamps from another file.
 - Typed error handling with detailed messages.
 - Library API for programmatic use.
 - Command-line interface.

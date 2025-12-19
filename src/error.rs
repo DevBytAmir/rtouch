@@ -20,12 +20,30 @@ pub enum TouchError {
         #[source]
         source: std::io::Error,
     },
+
+    /// Failed to access the reference file.
+    #[error("cannot stat reference file '{path}': {source}")]
+    ReferenceFile {
+        /// Path to the reference file.
+        path: PathBuf,
+        /// Underlying I/O error.
+        #[source]
+        source: std::io::Error,
+    },
 }
 
 impl TouchError {
     /// Create an I/O error associated with a specific path.
     pub fn io(path: impl Into<PathBuf>, source: std::io::Error) -> Self {
         Self::Io {
+            path: path.into(),
+            source,
+        }
+    }
+
+    /// Create an error for a failed reference file lookup.
+    pub fn reference(path: impl Into<PathBuf>, source: std::io::Error) -> Self {
+        Self::ReferenceFile {
             path: path.into(),
             source,
         }

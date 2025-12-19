@@ -24,4 +24,8 @@ pub struct Args {
     /// Update only the modification time. Cannot be used together with `-a`.
     #[arg(short = 'm', conflicts_with = "access_only")]
     pub modify_only: bool,
+
+    /// Copy both times from FILE, which must exist and be readable.
+    #[arg(short = 'r', long = "reference", value_name = "FILE")]
+    pub reference: Option<PathBuf>,
 }
