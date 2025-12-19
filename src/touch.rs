@@ -8,10 +8,9 @@ use std::time::SystemTime;
 
 /// Creates the file if needed and updates its timestamps as `args` asks.
 /// # Errors
-/// Fails if the file cannot be created, read or updated.
+/// Fails if the file cannot be created, read or updated, or the reference cannot be read.
 pub fn touch_file(path: &Path, args: &Args) -> Result<()> {
-    let now = SystemTime::now();
-    let (new_access_time, new_modify_time) = (now, now);
+    let (new_access_time, new_modify_time) = determine_timestamps(args)?;
 
     if !path.exists() {
         if args.no_create {
@@ -40,6 +39,31 @@ pub fn touch_file(path: &Path, args: &Args) -> Result<()> {
     set_file_times(path, access_time, modify_time)?;
 
     Ok(())
+}
+
+/// Picks the new times: from the reference file, else now.
+fn determine_timestamps(args: &Args) -> Result<(SystemTime, SystemTime)> {
+    if let Some(ref_file) = &args.reference {
+        get_reference_times(ref_file)
+    } else {
+        let now = SystemTime::now();
+        Ok((now, now))
+    }
+}
+
+/// Get timestamps from a reference file.
+fn get_reference_times(path: &Path) -> Result<(SystemTime, SystemTime)> {
+    let metadata = fs::metadata(path).map_err(|e| TouchError::reference(path, e))?;
+
+    let atime = metadata
+        .accessed()
+        .map_err(|e| TouchError::reference(path, e))?;
+
+    let mtime = metadata
+        .modified()
+        .map_err(|e| TouchError::reference(path, e))?;
+
+    Ok((atime, mtime))
 }
 
 /// Create an empty file.
@@ -87,6 +111,7 @@ mod tests {
             no_create: false,
             access_only: false,
             modify_only: false,
+            reference: None,
         }
     }
 
@@ -158,5 +183,38 @@ mod tests {
 
         let new_atime = fs::metadata(&file).unwrap().accessed().unwrap();
         assert_eq!(old_atime, new_atime);
+    }
+
+    #[test]
+    fn copies_timestamp_from_reference() {
+        let dir = tempdir().unwrap();
+        let ref_file = dir.path().join("reference.txt");
+        let target = dir.path().join("target.txt");
+
+        fs::write(&ref_file, "ref").unwrap();
+        thread::sleep(Duration::from_millis(10));
+        fs::write(&target, "target").unwrap();
+
+        let ref_mtime = fs::metadata(&ref_file).unwrap().modified().unwrap();
+
+        let mut args = default_args();
+        args.reference = Some(ref_file);
+        touch_file(&target, &args).unwrap();
+
+        let target_mtime = fs::metadata(&target).unwrap().modified().unwrap();
+        assert_eq!(ref_mtime, target_mtime);
+    }
+
+    #[test]
+    fn handles_nonexistent_reference() {
+        let dir = tempdir().unwrap();
+        let target = dir.path().join("target.txt");
+        fs::write(&target, "test").unwrap();
+
+        let mut args = default_args();
+        args.reference = Some(dir.path().join("missing.txt"));
+
+        let result = touch_file(&target, &args);
+        assert!(result.is_err());
     }
 }
