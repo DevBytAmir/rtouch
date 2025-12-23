@@ -2,13 +2,14 @@
 
 use crate::args::Args;
 use crate::error::{Result, TouchError};
+use crate::time::parse_date;
 use std::fs::{self, OpenOptions};
 use std::path::Path;
 use std::time::SystemTime;
 
 /// Creates the file if needed and updates its timestamps as `args` asks.
 /// # Errors
-/// Fails if the file cannot be created, read or updated, or the reference cannot be read.
+/// Fails if the file cannot be created, read or updated, or the date or reference is invalid.
 pub fn touch_file(path: &Path, args: &Args) -> Result<()> {
     let (new_access_time, new_modify_time) = determine_timestamps(args)?;
 
@@ -41,10 +42,13 @@ pub fn touch_file(path: &Path, args: &Args) -> Result<()> {
     Ok(())
 }
 
-/// Picks the new times: from the reference file, else now.
+/// Picks the new times: from the reference file, else the given date, else now.
 fn determine_timestamps(args: &Args) -> Result<(SystemTime, SystemTime)> {
     if let Some(ref_file) = &args.reference {
         get_reference_times(ref_file)
+    } else if let Some(date_str) = &args.date {
+        let time = parse_date(date_str)?;
+        Ok((time, time))
     } else {
         let now = SystemTime::now();
         Ok((now, now))
@@ -112,6 +116,7 @@ mod tests {
             access_only: false,
             modify_only: false,
             reference: None,
+            date: None,
         }
     }
 
@@ -206,6 +211,19 @@ mod tests {
     }
 
     #[test]
+    fn sets_specific_date() {
+        let dir = tempdir().unwrap();
+        let file = dir.path().join("dated.txt");
+        fs::write(&file, "test").unwrap();
+
+        let mut args = default_args();
+        args.date = Some("2024-01-01 12:00:00".to_string());
+
+        touch_file(&file, &args).unwrap();
+        assert!(file.exists());
+    }
+
+    #[test]
     fn handles_nonexistent_reference() {
         let dir = tempdir().unwrap();
         let target = dir.path().join("target.txt");
@@ -215,6 +233,19 @@ mod tests {
         args.reference = Some(dir.path().join("missing.txt"));
 
         let result = touch_file(&target, &args);
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn handles_invalid_date() {
+        let dir = tempdir().unwrap();
+        let file = dir.path().join("file.txt");
+        fs::write(&file, "test").unwrap();
+
+        let mut args = default_args();
+        args.date = Some("invalid date".to_string());
+
+        let result = touch_file(&file, &args);
         assert!(result.is_err());
     }
 }
