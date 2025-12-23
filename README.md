@@ -7,6 +7,7 @@ A Rust implementation of the Unix `touch` command for creating files and updatin
 ## Features
 
 - Create files or update existing ones
+- Set timestamps to a specific date and time
 - Copy timestamps from a reference file
 - Update access time or modification time independently
 
@@ -40,6 +41,9 @@ rtouch -m file.txt
 
 # Copy timestamps from a reference file
 rtouch -r template.txt new.txt
+
+# Set a specific date and time
+rtouch -d "2024-12-25 12:00:00" file.txt
 ```
 
 ### Flags
@@ -50,6 +54,15 @@ rtouch -r template.txt new.txt
 | `-a` | Update access time only |
 | `-m` | Update modification time only |
 | `-r, --reference FILE` | Copy timestamps from FILE |
+| `-d, --date STRING` | Use specified date/time |
+
+## Date formats
+
+The `--date` option accepts this format:
+
+- `YYYY-MM-DD HH:MM:SS`
+
+Dates earlier than `1970-01-01` are not supported.
 
 ## License
 

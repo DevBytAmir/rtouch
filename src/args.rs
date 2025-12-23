@@ -26,6 +26,21 @@ pub struct Args {
     pub modify_only: bool,
 
     /// Copy both times from FILE, which must exist and be readable.
-    #[arg(short = 'r', long = "reference", value_name = "FILE")]
+    #[arg(
+        short = 'r',
+        long = "reference",
+        value_name = "FILE",
+        conflicts_with = "date"
+    )]
     pub reference: Option<PathBuf>,
+
+    /// Use this date instead of the current time. Dates before 1970 are not supported.
+    /// Format: `YYYY-MM-DD HH:MM:SS`, e.g. "2024-12-25 12:00:00".
+    #[arg(
+        short = 'd',
+        long = "date",
+        value_name = "STRING",
+        conflicts_with = "reference"
+    )]
+    pub date: Option<String>,
 }

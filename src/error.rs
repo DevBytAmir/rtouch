@@ -21,6 +21,17 @@ pub enum TouchError {
         source: std::io::Error,
     },
 
+    /// An invalid date string was provided.
+    #[error("invalid date format '{input}': expected 'YYYY-MM-DD HH:MM:SS'")]
+    InvalidDate {
+        /// The invalid date string.
+        input: String,
+    },
+
+    /// The specified date is before the Unix epoch.
+    #[error("date is before Unix epoch (1970-01-01)")]
+    DateBeforeEpoch,
+
     /// Failed to access the reference file.
     #[error("cannot stat reference file '{path}': {source}")]
     ReferenceFile {
@@ -46,6 +57,13 @@ impl TouchError {
         Self::ReferenceFile {
             path: path.into(),
             source,
+        }
+    }
+
+    /// Create an error for an invalid date string.
+    pub fn invalid_date(input: impl Into<String>) -> Self {
+        Self::InvalidDate {
+            input: input.into(),
         }
     }
 }
