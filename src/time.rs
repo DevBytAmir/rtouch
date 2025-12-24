@@ -4,12 +4,17 @@ use crate::error::{Result, TouchError};
 use chrono::{DateTime, NaiveDateTime, Utc};
 use std::time::{Duration, SystemTime};
 
-/// Parses a `YYYY-MM-DD HH:MM:SS` date into a [`SystemTime`].
+/// Parses a `YYYY-MM-DD HH:MM:SS` or RFC 3339 date into a [`SystemTime`].
 /// # Errors
-/// Fails if the string is not in that format, or the date is before the Unix epoch.
+/// Fails if the string matches neither format, or the date is before the Unix epoch.
 pub fn parse_date(date_str: &str) -> Result<SystemTime> {
     if let Ok(dt) = NaiveDateTime::parse_from_str(date_str, "%Y-%m-%d %H:%M:%S") {
         let datetime = DateTime::<Utc>::from_naive_utc_and_offset(dt, Utc);
+        return system_time_from_datetime(datetime);
+    }
+
+    if let Ok(dt) = DateTime::parse_from_rfc3339(date_str) {
+        let datetime = dt.with_timezone(&Utc);
         return system_time_from_datetime(datetime);
     }
 
@@ -32,6 +37,18 @@ mod tests {
     #[test]
     fn test_parse_standard_format() {
         let result = parse_date("2024-12-25 12:00:00");
+        assert!(result.is_ok());
+    }
+
+    #[test]
+    fn test_parse_iso8601_format() {
+        let result = parse_date("2024-12-25T12:00:00Z");
+        assert!(result.is_ok());
+    }
+
+    #[test]
+    fn test_parse_iso8601_with_timezone() {
+        let result = parse_date("2024-12-25T12:00:00+05:00");
         assert!(result.is_ok());
     }
 

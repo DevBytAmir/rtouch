@@ -35,7 +35,7 @@ pub struct Args {
     pub reference: Option<PathBuf>,
 
     /// Use this date instead of the current time. Dates before 1970 are not supported.
-    /// Format: `YYYY-MM-DD HH:MM:SS`, e.g. "2024-12-25 12:00:00".
+    /// Formats: `YYYY-MM-DD HH:MM:SS` or RFC 3339, e.g. "2024-12-25T12:00:00Z".
     #[arg(
         short = 'd',
         long = "date",

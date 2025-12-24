@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `--reference` option to copy timestamps from another file.
 - `--date` option for setting specific timestamps.
 - Date parsing for `YYYY-MM-DD HH:MM:SS` format.
+- Date parsing for RFC 3339 / ISO 8601 format.
 - Typed error handling with detailed messages.
 - Library API for programmatic use.
 - Command-line interface.

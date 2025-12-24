@@ -22,7 +22,7 @@ pub enum TouchError {
     },
 
     /// An invalid date string was provided.
-    #[error("invalid date format '{input}': expected 'YYYY-MM-DD HH:MM:SS'")]
+    #[error("invalid date format '{input}': expected 'YYYY-MM-DD HH:MM:SS' or RFC 3339")]
     InvalidDate {
         /// The invalid date string.
         input: String,
