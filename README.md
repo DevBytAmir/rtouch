@@ -1,5 +1,7 @@
 # rtouch
 
+![CI](https://img.shields.io/github/actions/workflow/status/DevBytAmir/rtouch/ci.yml?style=for-the-badge&color=455A64&label=CI)
+![Platform](https://img.shields.io/badge/platform-cross--platform-455A64?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-MIT-388E3C?style=for-the-badge)
 
 A Rust implementation of the Unix `touch` command for creating files and updating their timestamps.
@@ -10,6 +12,7 @@ A Rust implementation of the Unix `touch` command for creating files and updatin
 - Set timestamps to a specific date and time
 - Copy timestamps from a reference file
 - Update access time or modification time independently
+- Cross-platform support
 
 ## Installation
 

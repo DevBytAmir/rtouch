@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Date parsing for `YYYY-MM-DD HH:MM:SS` format.
 - Date parsing for RFC 3339 / ISO 8601 format.
 - Typed error handling with detailed messages.
+- Cross-platform support.
 - Library API for programmatic use.
 - Command-line interface.
 - Test suite covering core functionality.
