@@ -1,5 +1,6 @@
 # rtouch
 
+![GitHub release](https://img.shields.io/github/v/release/DevBytAmir/rtouch?style=for-the-badge&color=FF8C00)
 ![CI](https://img.shields.io/github/actions/workflow/status/DevBytAmir/rtouch/ci.yml?style=for-the-badge&color=455A64&label=CI)
 ![Platform](https://img.shields.io/badge/platform-cross--platform-455A64?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-MIT-388E3C?style=for-the-badge)
@@ -16,7 +17,10 @@ A Rust implementation of the Unix `touch` command for creating files and updatin
 
 ## Installation
 
-Build and install it from source:
+Pre-built packages for Windows, macOS, and Linux are available on the
+[Releases](https://github.com/DevBytAmir/rtouch/releases) page.
+
+Alternatively, you can build from source:
 
 ```bash
 git clone https://github.com/DevBytAmir/rtouch
