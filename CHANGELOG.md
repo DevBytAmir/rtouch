@@ -7,7 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-01-03
+
 ### Added
+- Initial release.
 - File creation functionality.
 - Timestamp updates for access and modification times.
 - `--no-create` flag to skip file creation.
@@ -24,4 +27,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Command-line interface.
 - Test suite covering core functionality.
 
-[Unreleased]: https://github.com/DevBytAmir/rtouch/commits/main
+[Unreleased]: https://github.com/DevBytAmir/rtouch/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/DevBytAmir/rtouch/releases/tag/v1.0.0
