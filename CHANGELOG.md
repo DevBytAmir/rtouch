@@ -1,0 +1,30 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-01-03
+
+### Added
+- Initial release.
+- File creation functionality.
+- Timestamp updates for access and modification times.
+- `--no-create` flag to skip file creation.
+- `--access-only` flag to update only access time.
+- `--modify-only` flag to update only modification time.
+- `--reference` option to copy timestamps from another file.
+- `--date` option for setting specific timestamps.
+- Date parsing for `YYYY-MM-DD HH:MM:SS` format.
+- Date parsing for RFC 3339 / ISO 8601 format.
+- Typed error handling with detailed messages.
+- Cross-platform support.
+- Library API for programmatic use.
+- Command-line interface.
+- Test suite covering core functionality.
+
+[Unreleased]: https://github.com/DevBytAmir/rtouch/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/DevBytAmir/rtouch/releases/tag/v1.0.0
