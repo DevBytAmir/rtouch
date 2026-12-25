@@ -82,6 +82,34 @@ fn reports_an_invalid_date() {
 }
 
 #[test]
+fn reports_a_bad_date_once_for_many_files() {
+    let dir = tempdir().unwrap();
+    let out = rtouch(
+        dir.path(),
+        &["-d", "next tuesday", "a.txt", "b.txt", "c.txt"],
+    );
+
+    assert_eq!(out.status.code(), Some(1));
+    assert_eq!(String::from_utf8_lossy(&out.stderr).lines().count(), 1);
+}
+
+#[test]
+fn gives_every_file_the_same_time() {
+    let dir = tempdir().unwrap();
+    let out = rtouch(dir.path(), &["a.txt", "b.txt", "c.txt"]);
+    assert!(out.status.success());
+
+    let mtime = |name: &str| {
+        fs::metadata(dir.path().join(name))
+            .unwrap()
+            .modified()
+            .unwrap()
+    };
+    assert_eq!(mtime("a.txt"), mtime("b.txt"));
+    assert_eq!(mtime("b.txt"), mtime("c.txt"));
+}
+
+#[test]
 fn needs_at_least_one_file() {
     let dir = tempdir().unwrap();
     let out = rtouch(dir.path(), &[]);

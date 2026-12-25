@@ -9,11 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `resolve_times` and `touch_file_at` in the library, to pick the new times once and apply them to many files.
 - End-to-end tests that run the `rtouch` binary: several files, a failing file, `-c`, conflicting flags, a bad date and no file at all.
 - A short recording of rtouch in use at the top of the README (`docs/demo.gif`), made with `docs/demo.tape`.
 
 ### Changed
 
+- A bad date or an unreadable reference file is reported once instead of once per file, and every file gets exactly the same time, like `touch`.
 - The `-d` and `-r` tests check the exact access and modification times that were set, not only that the file exists.
 
 ### Fixed
