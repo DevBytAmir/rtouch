@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A `--date` without a time zone, such as `2024-12-25 12:00:00`, is now read as local time, like `touch -d`. It was read as UTC.
+- The 1.0.0 entry named `--access-only` and `--modify-only`; the flags are `-a` and `-m`.
+
 ## [1.0.0] - 2026-01-03
 
 ### Added
@@ -14,8 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - File creation functionality.
 - Timestamp updates for access and modification times.
 - `--no-create` flag to skip file creation.
-- `--access-only` flag to update only access time.
-- `--modify-only` flag to update only modification time.
+- `-a` flag to update only access time.
+- `-m` flag to update only modification time.
 - `--reference` option to copy timestamps from another file.
 - `--date` option for setting specific timestamps.
 - Date parsing for `YYYY-MM-DD HH:MM:SS` format.

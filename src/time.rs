@@ -1,16 +1,20 @@
 //! Date and time parsing utilities.
 
 use crate::error::{Result, TouchError};
-use chrono::{DateTime, NaiveDateTime, Utc};
+use chrono::{DateTime, Local, NaiveDateTime, TimeZone, Utc};
 use std::time::{Duration, SystemTime};
 
-/// Parses a `YYYY-MM-DD HH:MM:SS` or RFC 3339 date into a [`SystemTime`].
+/// Parses a local `YYYY-MM-DD HH:MM:SS` (like `touch -d`) or an RFC 3339 date.
 /// # Errors
-/// Fails if the string matches neither format, or the date is before the Unix epoch.
+/// Fails on another format, a local time the clocks skip, or a date before the Unix epoch.
 pub fn parse_date(date_str: &str) -> Result<SystemTime> {
     if let Ok(dt) = NaiveDateTime::parse_from_str(date_str, "%Y-%m-%d %H:%M:%S") {
-        let datetime = DateTime::<Utc>::from_naive_utc_and_offset(dt, Utc);
-        return system_time_from_datetime(datetime);
+        // A time that occurs twice when the clocks go back uses the earlier one.
+        let local = Local
+            .from_local_datetime(&dt)
+            .earliest()
+            .ok_or_else(|| TouchError::invalid_date(date_str))?;
+        return system_time_from_datetime(local.with_timezone(&Utc));
     }
 
     if let Ok(dt) = DateTime::parse_from_rfc3339(date_str) {
@@ -61,15 +65,38 @@ mod tests {
 
     #[test]
     fn test_parse_date_before_epoch() {
-        let result = parse_date("1969-12-31 23:59:59");
+        // Two days before the epoch, so it is earlier in every time zone.
+        let result = parse_date("1969-12-30 00:00:00");
         assert!(result.is_err());
         assert!(matches!(result, Err(TouchError::DateBeforeEpoch)));
     }
 
     #[test]
     fn test_parse_epoch_itself() {
-        let result = parse_date("1970-01-01 00:00:00");
-        assert!(result.is_ok());
+        let result = parse_date("1970-01-01T00:00:00Z");
+        assert_eq!(result.unwrap(), SystemTime::UNIX_EPOCH);
+    }
+
+    #[test]
+    fn test_parse_standard_format_is_local_time() {
+        let naive =
+            NaiveDateTime::parse_from_str("2024-12-25 12:00:00", "%Y-%m-%d %H:%M:%S").unwrap();
+        let expected = Local.from_local_datetime(&naive).earliest().unwrap();
+        let secs = u64::try_from(expected.timestamp()).unwrap();
+        assert_eq!(
+            parse_date("2024-12-25 12:00:00").unwrap(),
+            SystemTime::UNIX_EPOCH + Duration::from_secs(secs)
+        );
+    }
+
+    #[test]
+    fn test_parse_rfc3339_keeps_its_offset() {
+        // 2024-12-25 12:00:00 UTC, whatever the local time zone is.
+        let noon_utc = Utc.with_ymd_and_hms(2024, 12, 25, 12, 0, 0).unwrap();
+        let expected = SystemTime::UNIX_EPOCH
+            + Duration::from_secs(u64::try_from(noon_utc.timestamp()).unwrap());
+        assert_eq!(parse_date("2024-12-25T12:00:00Z").unwrap(), expected);
+        assert_eq!(parse_date("2024-12-25T17:00:00+05:00").unwrap(), expected);
     }
 
     #[test]
