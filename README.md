@@ -67,8 +67,8 @@ rtouch -d "2024-12-25 12:00:00" file.txt
 
 The `--date` option accepts the following formats:
 
-- `YYYY-MM-DD HH:MM:SS`
-- RFC 3339 / ISO 8601 (e.g. `2024-12-25T12:00:00Z`)
+- `YYYY-MM-DD HH:MM:SS`, read as local time, like `touch -d`
+- RFC 3339 / ISO 8601 (e.g. `2024-12-25T12:00:00Z`), which carries its own offset
 
 Dates earlier than `1970-01-01` are not supported.
 
