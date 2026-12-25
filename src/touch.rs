@@ -11,7 +11,14 @@ use std::time::SystemTime;
 /// # Errors
 /// Fails if the file cannot be created, read or updated, or the date or reference is invalid.
 pub fn touch_file(path: &Path, args: &Args) -> Result<()> {
-    let (new_access_time, new_modify_time) = determine_timestamps(args)?;
+    touch_file_at(path, args, resolve_times(args)?)
+}
+
+/// Like [`touch_file`], with the new times already picked by [`resolve_times`].
+/// # Errors
+/// Fails if the file cannot be created, read or updated.
+pub fn touch_file_at(path: &Path, args: &Args, new_times: (SystemTime, SystemTime)) -> Result<()> {
+    let (new_access_time, new_modify_time) = new_times;
 
     if !path.exists() {
         if args.no_create {
@@ -42,8 +49,10 @@ pub fn touch_file(path: &Path, args: &Args) -> Result<()> {
     Ok(())
 }
 
-/// Picks the new times: from the reference file, else the given date, else now.
-fn determine_timestamps(args: &Args) -> Result<(SystemTime, SystemTime)> {
+/// Picks the new times once for every file: the reference file's, else the date, else now.
+/// # Errors
+/// Fails if the date is invalid or the reference file cannot be read.
+pub fn resolve_times(args: &Args) -> Result<(SystemTime, SystemTime)> {
     if let Some(ref_file) = &args.reference {
         get_reference_times(ref_file)
     } else if let Some(date_str) = &args.date {
