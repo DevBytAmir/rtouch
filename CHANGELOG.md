@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A short recording of rtouch in use at the top of the README (`docs/demo.gif`), made with `docs/demo.tape`.
+
 ### Fixed
 
 - A `--date` without a time zone, such as `2024-12-25 12:00:00`, is now read as local time, like `touch -d`. It was read as UTC.
