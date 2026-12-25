@@ -7,6 +7,8 @@
 
 A Rust implementation of the Unix `touch` command for creating files and updating their timestamps.
 
+<img src="docs/demo.gif" alt="rtouch creating a file, setting a date, changing only the access time, copying times from another file, and skipping a missing file with -c" width="800">
+
 ## Features
 
 - Create files or update existing ones
