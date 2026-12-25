@@ -200,14 +200,15 @@ mod tests {
         thread::sleep(Duration::from_millis(10));
         fs::write(&target, "target").unwrap();
 
-        let ref_mtime = fs::metadata(&ref_file).unwrap().modified().unwrap();
+        let reference = fs::metadata(&ref_file).unwrap();
 
         let mut args = default_args();
         args.reference = Some(ref_file);
         touch_file(&target, &args).unwrap();
 
-        let target_mtime = fs::metadata(&target).unwrap().modified().unwrap();
-        assert_eq!(ref_mtime, target_mtime);
+        let copied = fs::metadata(&target).unwrap();
+        assert_eq!(copied.modified().unwrap(), reference.modified().unwrap());
+        assert_eq!(copied.accessed().unwrap(), reference.accessed().unwrap());
     }
 
     #[test]
@@ -220,7 +221,11 @@ mod tests {
         args.date = Some("2024-01-01 12:00:00".to_string());
 
         touch_file(&file, &args).unwrap();
-        assert!(file.exists());
+
+        let expected = parse_date("2024-01-01 12:00:00").unwrap();
+        let metadata = fs::metadata(&file).unwrap();
+        assert_eq!(metadata.modified().unwrap(), expected);
+        assert_eq!(metadata.accessed().unwrap(), expected);
     }
 
     #[test]
