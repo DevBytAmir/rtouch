@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- End-to-end tests that run the `rtouch` binary: several files, a failing file, `-c`, conflicting flags, a bad date and no file at all.
 - A short recording of rtouch in use at the top of the README (`docs/demo.gif`), made with `docs/demo.tape`.
 
 ### Fixed
