@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - End-to-end tests that run the `rtouch` binary: several files, a failing file, `-c`, conflicting flags, a bad date and no file at all.
 - A short recording of rtouch in use at the top of the README (`docs/demo.gif`), made with `docs/demo.tape`.
 
+### Changed
+
+- The `-d` and `-r` tests check the exact access and modification times that were set, not only that the file exists.
+
 ### Fixed
 
 - A `--date` without a time zone, such as `2024-12-25 12:00:00`, is now read as local time, like `touch -d`. It was read as UTC.
