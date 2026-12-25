@@ -55,8 +55,8 @@ pub struct Args {
     /// Set the timestamps to a specific date and time.
     ///
     /// Accepted formats:
-    /// - `YYYY-MM-DD HH:MM:SS` (e.g., "2024-12-25 12:00:00")
-    /// - ISO 8601 / RFC 3339 (e.g., "2024-12-25T12:00:00Z")
+    /// - `YYYY-MM-DD HH:MM:SS` (e.g., "2024-12-25 12:00:00"), in local time
+    /// - ISO 8601 / RFC 3339 (e.g., "2024-12-25T12:00:00Z"), with its own offset
     ///
     /// Dates before the Unix epoch (1970-01-01) are not supported.
     #[arg(
