@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-25
+
 ### Added
 
 - `resolve_times` and `touch_file_at` in the library, to pick the new times once and apply them to many files.
@@ -43,5 +45,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Command-line interface.
 - Test suite covering core functionality.
 
-[Unreleased]: https://github.com/DevBytAmir/rtouch/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/DevBytAmir/rtouch/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/DevBytAmir/rtouch/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/DevBytAmir/rtouch/releases/tag/v1.0.0
